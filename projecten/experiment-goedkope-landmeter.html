@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Experiment: de goedkope landmeter | Portfolio Médaar Holvoet</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-root="../" data-page="projecten">
+
+  <main class="wrap">
+    <a class="back-link" href="../index.html">&larr; Alle projecten</a>
+
+    <figure class="project-hero tekening" style="margin-bottom:0">
+      <img src="../images/experiment-goedkope-landmeter.png" alt="Gevelaanzicht uit het experiment">
+    </figure>
+
+    <header class="project-head">
+      <div class="chips"><span class="chip afgerond">Afgerond</span></div>
+      <h1>Experiment: de goedkope landmeter</h1>
+      <p class="lead">Kan je van een puntenwolk een gevelaanzicht tekenen zonder betalende software? Een experiment met CloudCompare, CADcraft en AI.</p>
+    </header>
+
+    <div class="project-layout">
+      <div class="project-main">
+          <section>
+            <h2>Het doel</h2>
+            <p>Ik wilde een puntenwolk in e57-formaat uittekenen als plan, aanzicht of snede, zonder gebruik te maken van betalende software. Ik koos voor een gevelaanzicht.</p>
+          </section>
+          <section>
+            <h2>Poging 1: rechtstreeks openen in CloudCompare</h2>
+            <p>Een e57-bestand kan je inladen in CloudCompare, maar dat testte mijn laptop tot het uiterste: zelden had ik mijn volledige geheugen en schijf nodig. Ik stopte zelfs met muziek luisteren, omdat Spotify te veel gebruikte.</p><p>Het bestand bevat alle 22 opstellingen apart, wat het moeilijk maakte om efficiënt een Level of Detail aan te maken. Met LoD Level 10 was er niet met de puntenwolk te werken. Ik probeerde er dus één grote opstelling van te maken, maar na een half uur laden crashte CloudCompare.</p><div class="gallery"><figure class="wide"><a href="../images/exp-taakbeheer.png" target="_blank" rel="noopener"><img src="../images/exp-taakbeheer.png" alt="Taakbeheer tijdens het samenvoegen: het geheugen zit bijna vol" loading="lazy"></a><figcaption>Taakbeheer tijdens het samenvoegen: het geheugen zit bijna vol</figcaption></figure><figure class="wide"><a href="../images/exp-crash.png" target="_blank" rel="noopener"><img src="../images/exp-crash.png" alt="CloudCompare reageert niet meer" loading="lazy"></a><figcaption>CloudCompare reageert niet meer</figcaption></figure></div>
+          </section>
+          <section>
+            <h2>Poging 2: via de opdrachtprompt</h2>
+            <p>In plaats van de puntenwolk te openen, liet ik ze via de opdrachtprompt inladen en subsampelen, zonder het 3D-beeld te tonen. Dat is veel minder zwaar, en je kan met één commando meerdere stappen na elkaar uitvoeren:</p><pre class="code">CloudCompare.exe -AUTO_SAVE OFF -C_EXPORT_FMT BIN -O -GLOBAL_SHIFT AUTO "scan.e57" -SS SPATIAL 0.01 -MERGE_CLOUDS -SS SPATIAL 0.01 -SAVE_CLOUDS</pre><p>Het duurde nog steeds 45 minuten, maar het lukte. De puntenwolk van 16 GB met 22 opstellingen is nu één geheel van 9 GB, en daarmee werkt CloudCompare heel soepel.</p><div class="gallery"><figure class="wide"><a href="../images/exp-prompt.png" target="_blank" rel="noopener"><img src="../images/exp-prompt.png" alt="Het bestand met 22 scans wordt ingelezen" loading="lazy"></a><figcaption>Het bestand met 22 scans wordt ingelezen</figcaption></figure><figure class="wide"><a href="../images/exp-prompt-klaar.png" target="_blank" rel="noopener"><img src="../images/exp-prompt-klaar.png" alt="De opdracht is klaar" loading="lazy"></a><figcaption>De opdracht is klaar</figcaption></figure></div>
+          </section>
+          <section>
+            <h2>De gevel uitsnijden</h2>
+            <p>In CloudCompare maakte ik een sectie van de voorgevel. Met de segment tool is het heel makkelijk om de ruis uit de scandata te verwijderen.</p><p>De scan was niet gemaakt voor het gebouw dat ik in kaart wilde brengen, dus op het gevelvlak is de puntenwolk niet erg dicht. Door het subsampelen werd dat nog wat minder. Met een zwaardere pc had ik pas achteraf kunnen subsampelen of segmenteren, zodat het gebied dat ik wilde tekenen onaangetast bleef.</p><div class="gallery"><figure class="wide"><a href="../images/exp-box.png" target="_blank" rel="noopener"><img src="../images/exp-box.png" alt="De voorgevel afgebakend in een box" loading="lazy"></a><figcaption>De voorgevel afgebakend in een box</figcaption></figure></div>
+          </section>
+          <section>
+            <h2>Contrast verhogen en een raster op schaal</h2>
+            <p>De EDL-shader van CloudCompare verhoogt het contrast sterk, zodat de lijnen veel beter zichtbaar worden. Daarna maakte ik een raster van de gevel. Zo klopt de schaal exact en moet ik niet achteraf verschalen en gissen.</p><div class="gallery"><figure><a href="../images/exp-voor-shader.png" target="_blank" rel="noopener"><img src="../images/exp-voor-shader.png" alt="Aanzicht zonder shader" loading="lazy"></a><figcaption>Aanzicht zonder shader</figcaption></figure><figure><a href="../images/exp-na-shader.png" target="_blank" rel="noopener"><img src="../images/exp-na-shader.png" alt="Aanzicht met EDL-shader" loading="lazy"></a><figcaption>Aanzicht met EDL-shader</figcaption></figure></div><div class="gallery"><figure class="wide"><a href="../images/exp-raster.png" target="_blank" rel="noopener"><img src="../images/exp-raster.png" alt="Het raster aanmaken: hier nog in stappen van 2 cm, daarna verfijnd naar 1 cm" loading="lazy"></a><figcaption>Het raster aanmaken: hier nog in stappen van 2 cm, daarna verfijnd naar 1 cm</figcaption></figure></div>
+          </section>
+          <section>
+            <h2>Tekenen: CADcraft en AI</h2>
+            <p>Het rasterbeeld kan je importeren in CADcraft, een gratis opensourceprogramma dat sterk op AutoCAD of BricsCAD lijkt, met een heel aantal functies minder. Voor een gevelaanzicht heb je die niet nodig.</p><p>Omdat het toch een experiment was, wilde ik ook testen of het tekenen automatisch kan. CADcraft zit nog in een te vroege fase om daar een tool voor te hebben, maar mijn Franse neef Claude is hier wel al slim genoeg voor. Ik liet hem dus een tekening maken over dit beeld en controleerde daarna hoe accuraat hij dit effectief kan.</p><p>De eerste tekening was er na amper vijf minuten. Er zaten duidelijke fouten in: pilaren die zichtbaar buigen waren als rechte lijnen getekend, en sommige lijnen stonden verkeerd. Wat mij verraste, was de aanvulling: een deel van de gevel zat achter een boom, en de AI vulde dat in een andere kleur aan op basis van de data die er wel was.</p><p>Daarna bekeek ik het resultaat, noteerde de afwijkingen en rapporteerde die, waarna ze werden aangepast. Alles samen duurde dat twintig minuten en toen was de tekening klaar. Het eindresultaat had ik zelf manueel niet anders getekend.</p><div class="gallery"><figure class="wide"><a href="../images/experiment-goedkope-landmeter.png" target="_blank" rel="noopener"><img src="../images/experiment-goedkope-landmeter.png" alt="Het eindresultaat: voorgevel op schaal 1:100. Grijze lijnen zijn niet gemeten of overgenomen van de andere vleugel" loading="lazy"></a><figcaption>Het eindresultaat: voorgevel op schaal 1:100. Grijze lijnen zijn niet gemeten of overgenomen van de andere vleugel</figcaption></figure></div><p class="btnrow"><a class="btn" href="../documenten/voorgevel-experiment.pdf" target="_blank" rel="noopener">Tekening op schaal (pdf)</a></p>
+          </section>
+          <section>
+            <h2>Wat ik bijleerde</h2>
+            <ul><li>Gratis software volstaat om van een puntenwolk tot een gevelaanzicht te geraken</li><li>Zware puntenwolken verwerk je beter via de opdrachtprompt dan via het 3D-venster</li><li>Subsampelen maakt het werkbaar, maar kost detail: de hardware bepaalt mee de kwaliteit</li><li>AI kan snel een eerste tekening maken, maar controle door iemand die het kan beoordelen blijft nodig</li><li>Aangevulde delen moet je herkenbaar houden, want die zijn niet gemeten</li></ul>
+          </section>
+      </div>
+
+      <aside class="side-box">
+        <h3>Kerngegevens</h3>
+        <dl>
+          <div class="row"><dt>Opdracht</dt><dd>04 van 12</dd></div>
+          <div class="row"><dt>Type</dt><dd>Experiment</dd></div>
+          <div class="row"><dt>Software</dt><dd>CloudCompare, CADcraft</dd></div>
+          <div class="row"><dt>Status</dt><dd>Afgerond</dd></div>
+        </dl>
+      </aside>
+    </div>
+
+    <nav class="pager">
+      <a class="prev" href="doel-laserscanning.html"><small>&larr; Vorige</small>Laserscanning in Doel (Antwerpen)</a>
+      <a class="next" href="epoch.html"><small>Volgende &rarr;</small>Mijn eigen game: een wereld in kaart brengen</a>
+    </nav>
+  </main>
+
+  <script src="../js/nav.js"></script>
+</body>
+</html>

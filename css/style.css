@@ -1,0 +1,317 @@
+/* ==========================================================
+   Portfolio landmeten - gedeelde stijl
+   Accentkleur komt uit de Griekenland-site (rgb 159,51,54)
+   ========================================================== */
+
+:root {
+  --accent: #9f3336;
+  --accent-dark: #7f2528;
+  --ink: #1f1c1a;
+  --muted: #6d665f;
+  --paper: #f7f4ef;
+  --card: #ffffff;
+  --line: #e6e0d6;
+  --todo: #fff6dd;
+  --radius: 14px;
+  --shadow: 0 2px 6px rgba(40, 25, 15, 0.06), 0 10px 30px rgba(40, 25, 15, 0.06);
+  --shadow-hover: 0 4px 10px rgba(40, 25, 15, 0.08), 0 18px 40px rgba(40, 25, 15, 0.12);
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; display: block; }
+a { color: var(--accent); }
+a:hover { color: var(--accent-dark); }
+
+.wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
+.wrap.narrow { width: min(800px, 100% - 40px); }
+
+/* ---------- Header ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(247, 244, 239, 0.88);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.site-header .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+.brand {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--ink);
+  text-decoration: none;
+  letter-spacing: 0.01em;
+}
+.brand span { color: var(--accent); }
+.site-nav { display: flex; gap: 6px; }
+.site-nav a {
+  color: var(--ink);
+  text-decoration: none;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+.site-nav a:hover { background: rgba(159, 51, 54, 0.08); }
+.site-nav a.active { background: var(--accent); color: #fff; }
+
+/* ---------- Footer ---------- */
+.site-footer {
+  margin-top: 90px;
+  padding: 36px 0 50px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.site-footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+
+/* ---------- Hero (overzicht) ---------- */
+.hero-intro { padding: 80px 0 40px; }
+.eyebrow {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 14px;
+}
+.hero-intro h1 {
+  font-family: var(--serif);
+  font-size: clamp(2.3rem, 5.5vw, 4rem);
+  line-height: 1.08;
+  margin: 0 0 20px;
+  max-width: 16ch;
+}
+.hero-intro p { font-size: 1.15rem; color: var(--muted); max-width: 56ch; margin: 0 0 26px; }
+.stats { display: flex; gap: 34px; flex-wrap: wrap; }
+.stat strong { display: block; font-family: var(--serif); font-size: 2rem; line-height: 1; }
+.stat span { font-size: 0.85rem; color: var(--muted); }
+
+/* ---------- Kaartjes (overzicht) ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+  padding-top: 20px;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  background: var(--card);
+  border-radius: var(--radius);
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); color: inherit; }
+.card-media { position: relative; aspect-ratio: 16 / 10; overflow: hidden; }
+.card-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+.card:hover .card-media img { transform: scale(1.04); }
+.card-body { padding: 22px 24px 26px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.card-num { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; color: var(--accent); }
+.card h2 { font-family: var(--serif); font-size: 1.4rem; line-height: 1.25; margin: 0; }
+.card p { margin: 0; color: var(--muted); font-size: 0.97rem; }
+.card-more { margin-top: auto; padding-top: 10px; font-weight: 600; font-size: 0.92rem; color: var(--accent); }
+
+/* Placeholder zolang er nog geen foto is (img wordt weggehaald bij ontbrekend bestand) */
+.ph {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background:
+    repeating-linear-gradient(135deg, rgba(255,255,255,0.06) 0 14px, transparent 14px 28px),
+    linear-gradient(135deg, #8a2a2d, #c2575a);
+  color: rgba(255, 255, 255, 0.85);
+  font-family: var(--serif);
+  font-size: clamp(3rem, 8vw, 5rem);
+  font-weight: 700;
+}
+.ph small { display: block; font-family: var(--sans); font-size: 0.8rem; font-weight: 500; letter-spacing: 0.1em; text-align: center; opacity: 0.8; }
+
+/* ---------- Status-chips ---------- */
+.chip {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  background: #e9e3d9;
+  color: var(--ink);
+}
+.chip.afgerond { background: #dcefe0; color: #1f5a2f; }
+.chip.bezig    { background: #fde9c7; color: #7a4b00; }
+.chip.gepland  { background: #e5e5ea; color: #444; }
+.chip.verplicht { background: var(--accent); color: #fff; }
+.card-media .chips { position: absolute; top: 14px; left: 14px; z-index: 2; display: flex; gap: 6px; }
+
+/* ---------- Projectpagina ---------- */
+.project-hero {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-top: 30px;
+  box-shadow: var(--shadow);
+}
+.project-hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+.back-link { display: inline-block; margin-top: 30px; text-decoration: none; font-weight: 600; font-size: 0.95rem; }
+.back-link:hover { text-decoration: underline; }
+
+.project-head { padding: 34px 0 10px; }
+.project-head .chips { display: flex; gap: 8px; margin-bottom: 14px; }
+.project-head h1 { font-family: var(--serif); font-size: clamp(2rem, 4.5vw, 3rem); line-height: 1.12; margin: 0 0 12px; }
+.project-head .lead { font-size: 1.15rem; color: var(--muted); max-width: 60ch; margin: 0; }
+
+.project-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(250px, 1fr);
+  gap: 40px;
+  align-items: start;
+  margin-top: 30px;
+}
+.project-main section { margin-bottom: 38px; }
+.project-main h2 { font-family: var(--serif); font-size: 1.55rem; margin: 0 0 12px; }
+.project-main p { margin: 0 0 14px; }
+.project-main ul { padding-left: 1.2em; }
+
+.side-box {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  box-shadow: var(--shadow);
+  position: sticky;
+  top: 84px;
+}
+.side-box h3 { margin: 0 0 14px; font-family: var(--serif); font-size: 1.2rem; }
+.side-box dl { margin: 0; font-size: 0.95rem; }
+.side-box .row { display: flex; justify-content: space-between; gap: 14px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.side-box .row:last-child { border-bottom: 0; }
+.side-box dt { color: var(--muted); }
+.side-box dd { margin: 0; font-weight: 600; text-align: right; }
+
+.btnrow { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn {
+  display: inline-block;
+  background: var(--accent);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.93rem;
+  padding: 10px 18px;
+  border-radius: 999px;
+}
+.btn:hover { background: var(--accent-dark); color: #fff; }
+
+.figs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 6px 0 14px; }
+.figs img { width: 100%; border-radius: 10px; box-shadow: var(--shadow); background: #000; }
+
+.gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin: 8px 0 16px; align-items: start; }
+.gallery figure { margin: 0; }
+.gallery .wide { grid-column: 1 / -1; }
+.gallery img { width: 100%; max-height: 440px; object-fit: contain; border-radius: 10px; background: #ece7de; }
+.gallery figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 6px; line-height: 1.4; }
+
+/* Staande foto's: volledig tonen op een wazige achtergrond. Logo's: op wit. */
+.fit::before { content: ""; position: absolute; inset: -30px; background: var(--bg) center / cover; filter: blur(22px) brightness(0.75); }
+.card-media.fit img, .project-hero.fit img { object-fit: contain; }
+.card-media.logo, .project-hero.logo { background: #fff; }
+.card-media.logo img, .project-hero.logo img { object-fit: contain; padding: 13% 14%; }
+.project-hero.logo { aspect-ratio: 21 / 9; }
+.project-hero.logo img { padding: 4%; }
+
+/* Tekst die jij nog moet invullen: geel gemarkeerd */
+.todo {
+  background: var(--todo);
+  border-left: 4px solid #e0b43a;
+  padding: 12px 16px;
+  border-radius: 0 8px 8px 0;
+  color: #5c4a14;
+  font-style: italic;
+}
+
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 60px;
+  padding-top: 26px;
+  border-top: 1px solid var(--line);
+}
+.pager a { text-decoration: none; font-weight: 600; max-width: 45%; }
+.pager a small { display: block; color: var(--muted); font-weight: 500; }
+.pager .next { text-align: right; margin-left: auto; }
+
+/* ---------- Over mij ---------- */
+.about { display: grid; grid-template-columns: 300px 1fr; gap: 48px; padding: 70px 0 20px; align-items: start; }
+.portrait { position: relative; aspect-ratio: 4 / 5; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+.portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.about h1 { font-family: var(--serif); font-size: clamp(2rem, 4.5vw, 3rem); line-height: 1.1; margin: 0 0 16px; }
+.about h2 { font-family: var(--serif); font-size: 1.4rem; margin: 34px 0 10px; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; list-style: none; }
+.tags li { background: var(--card); border: 1px solid var(--line); padding: 6px 14px; border-radius: 999px; font-size: 0.92rem; font-weight: 500; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 860px) {
+  .grid { grid-template-columns: 1fr; }
+  .project-layout { grid-template-columns: 1fr; }
+  .side-box { position: static; }
+  .about { grid-template-columns: 1fr; gap: 28px; }
+  .portrait { max-width: 280px; }
+  .project-hero, .project-hero.logo { aspect-ratio: 4 / 3; }
+  .gallery { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .site-nav a { padding: 8px 10px; font-size: 0.9rem; }
+  .brand { font-size: 1rem; }
+}
+
+.tabel { overflow-x: auto; margin: 0 0 14px; }
+.tabel table { border-collapse: collapse; width: 100%; font-size: 0.9rem; background: var(--card); }
+.tabel th, .tabel td { border: 1px solid var(--line); padding: 9px 11px; text-align: left; vertical-align: top; }
+.tabel th { background: #efe9df; }
+.tabel td:first-child { font-weight: 600; }
+@media (max-width: 600px) { .tabel table { min-width: 480px; } }
+
+/* Lijntekening: volledig tonen op wit */
+.card-media.tekening, .project-hero.tekening { background: #fff; }
+.card-media.tekening img, .project-hero.tekening img { object-fit: contain; padding: 3%; }
+.code { background: #262321; color: #f1ece4; padding: 14px 16px; border-radius: 10px; font-size: 0.82rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* Simulaties */
+.sim { background: #fff; border-radius: 14px; padding: 14px; box-shadow: 0 4px 18px rgba(0,0,0,.07); }
+.sim canvas { display: block; width: 100%; max-width: 640px; height: auto; margin: 0 auto; border-radius: 8px; touch-action: none; }
+.sim-knoppen { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; justify-content: center; margin-top: 12px; font-size: .9rem; }
+.sim-knoppen button, .sim-knoppen select { font: inherit; padding: 6px 12px; border-radius: 999px; border: 1px solid #cfc7bb; background: #f7f4ef; cursor: pointer; }
+.sim-knoppen input[type=range] { vertical-align: middle; accent-color: rgb(159,51,54); }
+.sim-uit { text-align: center; font-size: .9rem; margin: 10px 0 0; }
+.studielink { border-left: 4px solid rgb(159,51,54); padding-left: 12px; }
+
+.maquette { margin: 18px 0; max-width: 440px; }
+.maquette img { display: block; width: 100%; height: auto; border-radius: var(--radius); box-shadow: var(--shadow); }
+.maquette figcaption { font-size: 0.86rem; opacity: 0.75; margin-top: 8px; }

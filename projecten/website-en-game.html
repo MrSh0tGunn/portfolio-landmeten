@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Website en game: project internationaal | Portfolio Médaar Holvoet</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-root="../" data-page="projecten">
+
+  <main class="wrap">
+    <a class="back-link" href="../index.html">&larr; Alle projecten</a>
+    <figure class="project-hero" style="margin-bottom:0">
+      <img src="../images/website-en-game.jpg" alt="Kapel Run">
+    </figure>
+
+    <header class="project-head">
+      <div class="chips"><span class="chip afgerond">Afgerond</span></div>
+      <h1>Website en game: project internationaal</h1>
+      <p class="lead">Een website voor het project internationaal en de game Kapel Run, en hoe dat aansluit bij geo-ICT in Python.</p>
+    </header>
+
+    <div class="project-layout">
+      <div class="project-main">
+          <section>
+            <h2>Wat ik gemaakt heb</h2>
+            <p>Voor het project internationaal (de studiereis naar Griekenland) maakte ik de website waarop alle resultaten van de groepen samenkomen: een overzicht van de groepen, een logboek en per site een 3D-model dat je kan bekijken en in augmented reality kan openen. De interactieve kaart op de site is ontworpen door Zita Benoit, ik deed er enkel kleine aanpassingen aan.</p><p>Daarnaast maakte ik een game, Kapel Run, die in de browser speelbaar is.</p><p class="btnrow"><a class="btn" href="https://samenwerkinginternationaal.one" target="_blank" rel="noopener">Bekijk de Griekenland-website</a><a class="btn" href="https://mrsh0tgun.itch.io/kapel-run" target="_blank" rel="noopener">Speel Kapel Run op itch.io</a></p><div class="gallery"><figure class="wide"><a href="../images/website-kaart.jpg" target="_blank" rel="noopener"><img src="../images/website-kaart.jpg" alt="De interactieve kaart, ontworpen door Zita Benoit" loading="lazy"></a><figcaption>De interactieve kaart, ontworpen door Zita Benoit</figcaption></figure><figure class="wide"><a href="../images/website-en-game.jpg" target="_blank" rel="noopener"><img src="../images/website-en-game.jpg" alt="Beeld van Kapel Run" loading="lazy"></a><figcaption>Beeld van Kapel Run</figcaption></figure></div>
+          </section>
+          <section>
+            <h2>Wat ik bijleerde</h2>
+            <ul><li>Webopmaak met HTML, CSS en JavaScript, en hoe je met gedeelde bestanden (stijl en menu) een site met veel pagina&#x27;s onderhoudbaar houdt</li><li>Een bestaande Leaflet-kaart van een groepsgenoot begrijpen en er kleine aanpassingen aan doen</li><li>3D-modellen (.glb) uit fotogrammetrie en laserscans bruikbaar maken op het web, met bediening voor zoomen en AR</li><li>Een game bouwen in Unity en publiceren als webversie</li><li>Samenwerken en versiebeheer met GitHub en de site live zetten via een eigen domein</li></ul>
+          </section>
+          <section>
+            <h2>Hoe dit overlapt met geo-ICT (Python)</h2>
+            <p>Voor geo-ICT maakte ik een interactieve kaart met wandelroutes in Vlaanderen. In Python haalde ik gemeentegrenzen, wandelroutes en bezienswaardigheden op, berekende ik de lengte en wandeltijd van elke route, zocht ik welke bezienswaardigheden binnen 200 meter liggen en welke routes door een gemeente lopen. Het resultaat is een kaart met drie tabbladen.</p><div class="gallery"><figure class="wide"><a href="../images/geoict-wandelroutes.jpg" target="_blank" rel="noopener"><img src="../images/geoict-wandelroutes.jpg" alt="Mijn wandelroutekaart voor geo-ICT" loading="lazy"></a><figcaption>Mijn wandelroutekaart voor geo-ICT</figcaption></figure></div><p>De gelijkenissen met de website en de game:</p><ul><li>Dezelfde kaarttechniek: met het Python-pakket folium maak je in feite een Leaflet-kaart, de bibliotheek die ook op de Griekenland-website draait</li><li>Webkennis in Python: voor het tabmenu van de kaart schreef ik HTML en JavaScript in mijn Python-code, net het soort werk van de website</li><li>Data als lijsten en objecten: op de website zijn het markers met coördinaten, in Python zijn het GeoDataFrames en GeoJSON</li><li>Bibliotheken leren gebruiken: model-viewer op de website, geopandas, shapely en osmnx in Python</li><li>Basislogica en debuggen: voorwaarden, lussen, functies en stap voor stap fouten opsporen werken in JavaScript, C# en Python hetzelfde</li></ul><p>Nieuw bij geo-ICT was het geografische rekenwerk: omzetten tussen coördinatensystemen, buffers leggen en ruimtelijke koppelingen maken.</p>
+          </section>
+      </div>
+
+      <aside class="side-box">
+        <h3>Kerngegevens</h3>
+        <dl>
+          <div class="row"><dt>Opdracht</dt><dd>06 van 12</dd></div>
+          <div class="row"><dt>Type</dt><dd>Website en game</dd></div>
+          <div class="row"><dt>Plaats</dt><dd>Griekenland</dd></div>
+          <div class="row"><dt>Status</dt><dd>Afgerond</dd></div>
+        </dl>
+      </aside>
+    </div>
+
+    <nav class="pager">
+      <a class="prev" href="epoch.html"><small>&larr; Vorige</small>Mijn eigen game: een wereld in kaart brengen</a>
+      <a class="next" href="dlv-functiewijzigingen.html"><small>Volgende &rarr;</small>Gesprek met een contactpersoon bij DLV</a>
+    </nav>
+  </main>
+
+  <script src="../js/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mijn eigen game: een wereld in kaart brengen | Portfolio Médaar Holvoet</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-root="../" data-page="projecten">
+
+  <main class="wrap">
+    <a class="back-link" href="../index.html">&larr; Alle projecten</a>
+    <figure class="project-hero" style="margin-bottom:0">
+      <img src="../images/epoch-kaart.png" alt="Kaart van een spelwereld met gebieden, water en reliëf">
+    </figure>
+
+    <header class="project-head">
+      <div class="chips"><span class="chip bezig">Bezig</span></div>
+      <h1>Mijn eigen game: een wereld in kaart brengen</h1>
+      <p class="lead">Achter mijn game zitten projecties, terreinmodellen en kaarten. Vijf systemen als simulatie om zelf te proberen.</p>
+    </header>
+
+    <div class="project-layout">
+      <div class="project-main">
+          <section>
+            <h2>Wat is het?</h2>
+            <p>In mijn vrije tijd maak ik een eigen game in Godot: je overleeft als een van de eerste mensachtigen en evolueert stap voor stap. Het is een groot project, met ongeveer 144.000 regels code in 319 scripts.</p>
+            <p>Onder de motorkap zit veel dat ik ook in landmeten en geo-ICT tegenkom. Hieronder vijf systemen, telkens als simulatie die je zelf kan bedienen.</p>
+          </section>
+          <section>
+            <h2>1. Van tegel naar scherm</h2>
+            <p class="studielink"><strong>Link met mijn studie:</strong> projecties en omrekenen tussen coördinatenstelsels.</p>
+            <p>De wereld is een vierkant raster, maar je ziet ze schuin (isometrisch). Het spel rekent elke tegel om naar een plaats op het scherm, en omgekeerd om te weten welke tegel onder de muis ligt. Beweeg over het raster.</p>
+            <div class="sim">
+              <canvas id="sim-iso" width="640" height="340" aria-label="1. Van tegel naar scherm"></canvas>
+              <p class="sim-uit" id="uit-iso"></p>
+            </div>
+          </section>
+          <section>
+            <h2>2. Gebieden rond punten</h2>
+            <p class="studielink"><strong>Link met mijn studie:</strong> het Voronoi-diagram, in GIS ook Thiessenpolygonen.</p>
+            <p>Het spel strooit zaadpunten in de wereld, met een minimumafstand ertussen. Elke tegel krijgt het landschap van het dichtstbijzijnde punt. Versleep een punt of klik om er een bij te zetten.</p>
+            <div class="sim">
+              <canvas id="sim-voronoi" width="500" height="500" aria-label="2. Gebieden rond punten"></canvas>
+              <div class="sim-knoppen"><label>Nieuw punt: <select id="vor-type"><option value="0">Bos</option><option value="1">Woestijn</option><option value="2">Rots</option><option value="3">Moeras</option></select></label><label><input type="checkbox" id="vor-afstand"> Toon afstand tot de grens</label><button type="button" id="vor-reset">Punten van het spel</button></div>
+              <p class="sim-uit" id="uit-voronoi"></p>
+            </div>
+          </section>
+          <section>
+            <h2>3. Hoogtemodel en waterpeil</h2>
+            <p class="studielink"><strong>Link met mijn studie:</strong> digitale terreinmodellen, hoogtelijnen en overstroombare zones.</p>
+            <p>De hoogte komt uit een ruisfunctie: willekeurig, maar vloeiend. Ligt een plek onder de drempelwaarde, dan wordt het water. Schuif met het waterpeil. De hoogtelijnen voegde ik toe voor deze voorstelling.</p>
+            <div class="sim">
+              <canvas id="sim-hoogte" width="500" height="500" aria-label="3. Hoogtemodel en waterpeil"></canvas>
+              <div class="sim-knoppen"><label>Waterpeil <input type="range" id="hgt-peil" min="-0.8" max="0.6" step="0.02" value="-0.25"></label><label><input type="checkbox" id="hgt-lijnen" checked> Hoogtelijnen</label></div>
+              <p class="sim-uit" id="uit-hoogte"></p>
+            </div>
+          </section>
+          <section>
+            <h2>4. Een kaart met reliëf</h2>
+            <p class="studielink"><strong>Link met mijn studie:</strong> cartografie en hillshading.</p>
+            <p>De kaart in het spel krijgt diepte door kanten die naar het licht liggen op te helderen en de andere donkerder te maken. Het spel laat het licht uit het noordwesten komen. Draai de zon en kijk wat er gebeurt: bij licht uit het zuiden lijken dalen soms heuvels.</p>
+            <div class="sim">
+              <canvas id="sim-kaart" width="500" height="500" aria-label="4. Een kaart met reliëf"></canvas>
+              <div class="sim-knoppen"><label>Richting <input type="range" id="krt-hoek" min="0" max="359" step="1" value="315"></label><label>Sterkte <input type="range" id="krt-sterkte" min="0" max="8" step="0.2" value="2.6"></label><button type="button" id="krt-reset">Zoals in het spel</button></div>
+              <p class="sim-uit" id="uit-kaart"></p>
+            </div>
+          </section>
+          <section>
+            <h2>5. Enkel laden wat je ziet</h2>
+            <p class="studielink"><strong>Link met mijn studie:</strong> werken met zware datasets, zoals een puntenwolk opdelen.</p>
+            <p>De volledige wereld tegelijk laden is te zwaar. Daarom is ze opgedeeld in stukken van 16 op 16 tegels. Alleen wat rond het beeld ligt wordt geladen (groen), de rest wacht in de rij (geel). Het rode kader is het scherm, teruggerekend naar het raster: daardoor staat het schuin. Beweeg met de muis om zelf te sturen.</p>
+            <div class="sim">
+              <canvas id="sim-chunk" width="500" height="500" aria-label="5. Enkel laden wat je ziet"></canvas>
+              <p class="sim-uit" id="uit-chunk"></p>
+            </div>
+          </section>
+          <section>
+            <h2>Wat ik eruit leer</h2>
+            <p>Door die systemen te bouwen begrijp ik beter wat er achter een kaart of een terreinmodel zit: hoe je van het ene stelsel naar het andere rekent, hoe een paar regels een heel landschap bepalen en waarom je grote data moet opdelen.</p>
+            <p>Bij het programmeren krijg ik hulp van Claude, een AI-model. Ook de simulaties op deze pagina zijn met die hulp gemaakt: de kaartdata en de gebieden komen uit de code van het spel, de rest is er vereenvoudigd van nagebouwd.</p>
+          </section>
+      </div>
+
+      <aside class="side-box">
+        <h3>Kerngegevens</h3>
+        <dl>
+          <div class="row"><dt>Opdracht</dt><dd>05 van 12</dd></div>
+          <div class="row"><dt>Type</dt><dd>Eigen project</dd></div>
+          <div class="row"><dt>Software</dt><dd>Godot (GDScript)</dd></div>
+          <div class="row"><dt>Status</dt><dd>Bezig</dd></div>
+        </dl>
+      </aside>
+    </div>
+
+    <nav class="pager">
+      <a class="prev" href="experiment-goedkope-landmeter.html"><small>&larr; Vorige</small>Experiment: de goedkope landmeter</a>
+      <a class="next" href="website-en-game.html"><small>Volgende &rarr;</small>Website en game: project internationaal</a>
+    </nav>
+  </main>
+
+  <script src="../js/epoch-data.js"></script>
+  <script src="../js/epoch.js"></script>
+  <script src="../js/nav.js"></script>
+</body>
+</html>
